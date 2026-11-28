@@ -13,7 +13,7 @@ extension SummarizedTree {
         }
             
         if isEmpty {
-            var copy = context.isTracking ? SummarizedTree(root: node) : SummarizedTree(untracked: node)
+            var copy = context.isMappingElementsToLeafStorages ? SummarizedTree(root: node) : SummarizedTree(untracked: node)
             swap(&self, &copy)
             return
         }

@@ -23,6 +23,16 @@ extension SummarizedTree.ElementsBuffer: Equatable {
     
 }
 
+extension SummarizedTree.ElementsBuffer: Sequence {
+    
+    @inlinable
+    @inline(__always)
+    public func forEach(_ body: (Element) throws -> Void) rethrows {
+        try inner.forEach(body)
+    }
+    
+}
+
 extension SummarizedTree.ElementsBuffer: Collection {
     
     public typealias Slot = Context.Slot
@@ -71,5 +81,3 @@ extension SummarizedTree.ElementsBuffer: BidirectionalCollection {
 }
 
 extension SummarizedTree.ElementsBuffer: RandomAccessCollection {}
-
-extension SummarizedTree.ElementsBuffer: Sequence {}

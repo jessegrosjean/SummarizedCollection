@@ -7,7 +7,7 @@ public struct IdentifiedListContext<Element: Identifiable>: IdentifiedSummarized
     public typealias Slot = UInt16
     public typealias Summary = IdentifiedListSummary<Element>
 
-    public var rootIdentifier: ObjectIdentifier?
+    public var rootStorageObjectIdentifier: ObjectIdentifier?
     
     @usableFromInline
     var parents: [ObjectIdentifier : TrackedParent] = [:]
@@ -17,12 +17,12 @@ public struct IdentifiedListContext<Element: Identifiable>: IdentifiedSummarized
 
     @inlinable
     public init() {
-        rootIdentifier = nil
+        rootStorageObjectIdentifier = nil
     }
     
     @inlinable
-    public func isTracking(id: ObjectIdentifier) -> Bool {
-        rootIdentifier != nil && (rootIdentifier == id || parents.keys.contains(id))
+    public func isTrackingStorage(objectIdentifier: ObjectIdentifier) -> Bool {
+        rootStorageObjectIdentifier != nil && (rootStorageObjectIdentifier == objectIdentifier || parents.keys.contains(objectIdentifier))
     }
 
     @inlinable
@@ -32,7 +32,7 @@ public struct IdentifiedListContext<Element: Identifiable>: IdentifiedSummarized
 
     @inlinable
     public mutating func reserveCapacity(_ n: Int) {
-        guard isTracking && elementsLookup.capacity < n else {
+        guard isMappingElementsToLeafStorages && elementsLookup.capacity < n else {
             return
         }
 
@@ -48,17 +48,17 @@ public struct IdentifiedListContext<Element: Identifiable>: IdentifiedSummarized
     }
 
     @inlinable
-    public subscript(trackedParentOf id: ObjectIdentifier) -> TrackedParent? {
+    public subscript(trackedParentStorageOf storageIdentifier: ObjectIdentifier) -> TrackedParent? {
         get {
-            parents[id]
+            parents[storageIdentifier]
         }
         set {
-            parents[id] = newValue
+            parents[storageIdentifier] = newValue
         }
     }
     
     @inlinable
-    public subscript(trackedLeafOf element: Element) -> TrackedLeaf? {
+    public subscript(trackedLeafStorageOf element: Element) -> TrackedLeaf? {
         get {
             elementsLookup[element.id]
         }

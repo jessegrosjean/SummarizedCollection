@@ -18,7 +18,8 @@
             "tasks": [
                 "List<Int> sequential iteration",
                 "Array<Int> sequential iteration",
-                "List<Row> sequential iteration"
+                "List<Row> sequential iteration",
+                "Array<Row> sequential iteration"
             ]
         },
         {
@@ -63,6 +64,12 @@
                 "List<Int> append",
                 "IdentifiedList<Int> append",
                 "Array<Int> append",
+            ]
+        },
+        {
+            "kind": "chart",
+            "title": "copy on write append",
+            "tasks": [
                 "List<Int> copy on write append",
                 "Array<Int> copy on write append"
             ]
@@ -76,6 +83,17 @@
                 "Array<Int> prepend"
             ]
         },
+        {
+            "kind": "chart",
+            "title": "copy on write prepend",
+            "tasks": [
+                "List<Int> copy on write prepend",
+                "List<Row> copy on write prepend",
+                "Array<Int> copy on write prepend",
+                "Array<Row> copy on write prepend"
+            ]
+        },
+
         {
             "kind": "chart",
             "title": "random insert",

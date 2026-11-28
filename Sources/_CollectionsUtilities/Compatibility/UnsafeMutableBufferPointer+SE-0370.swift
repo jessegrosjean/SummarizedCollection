@@ -11,6 +11,7 @@
 
 // Note: These are adapted from SE-0370 in the Swift 5.8 Standard Library.
 
+#if swift(<5.8)
 extension UnsafeMutableBufferPointer {
   /// Deinitializes every instance in this buffer.
   ///
@@ -366,6 +367,7 @@ extension Slice {
     base.baseAddress.unsafelyUnwrapped.advanced(by: index).initialize(to: value)
   }
 }
+#endif // swift(<5.8)
 
 #if swift(<5.8)
 extension UnsafeMutableBufferPointer {

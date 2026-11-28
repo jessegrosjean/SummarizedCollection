@@ -16,7 +16,14 @@ public struct SummarizedTree<Context: SummarizedTreeContext> {
     @inlinable
     @inline(__always)
     public func index(at offset: Int) -> Index {
-        index(startIndex, offsetBy: offset)
+        var cursor = Cursor(root: root.unmanagedNode, version: version)
+        _ = cursor.seek(to: IndexDimension(offset))
+        return .init(cursor: cursor)
+
+        // this is slower then need be because startIndex resets cursor
+        // to leaf node at bottom of tree. Then we need to seek back up to find
+        // offset. Better would be to just seek down from start
+        //index(startIndex, offsetBy: offset)
     }
 
     @inlinable
@@ -45,7 +52,13 @@ public struct SummarizedTree<Context: SummarizedTreeContext> {
 
     @inlinable
     @inline(__always)
-    public subscript(_offset offset: Int) -> Element {
+    public subscript(_ offset: Int) -> Element {
+        //root.seek(index: offset)
+        // this could be faster ... just seek to element and return,
+        // skip creating cursor and Index, etc
+        //var cursor = Cursor(root: root.unmanagedNode, version: version)
+        //_ = cursor.seek(to: IndexDimension(offset))
+        //return cursor.uncheckedElement()
         self[index(at: offset)]
     }
     
@@ -94,10 +107,10 @@ public struct SummarizedTree<Context: SummarizedTreeContext> {
             root = root.rdInner { handle in
                 let child = handle[0]
                 
-                if context.isTracking {
+                if context.isMappingElementsToLeafStorages {
                     let childId = child.objectIdentifier
-                    context[trackedParentOf: childId] = nil
-                    context.rootIdentifier = child.objectIdentifier
+                    context[trackedParentStorageOf: childId] = nil
+                    context.rootStorageObjectIdentifier = child.objectIdentifier
                 }
 
                 return child
@@ -112,8 +125,8 @@ public struct SummarizedTree<Context: SummarizedTreeContext> {
         
         root = .init(inner: .create(with: Context.innerCapacity))
         
-        if context.isTracking {
-            context.rootIdentifier = root.objectIdentifier
+        if context.isMappingElementsToLeafStorages {
+            context.rootStorageObjectIdentifier = root.objectIdentifier
         }
         
         root.mutInner(isUnique: true, ctx: &context) { handle, ctx in

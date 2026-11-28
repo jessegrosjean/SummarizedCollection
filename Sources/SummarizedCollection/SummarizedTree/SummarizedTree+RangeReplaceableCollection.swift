@@ -9,7 +9,7 @@ extension SummarizedTree: RangeReplaceableCollection {
     public mutating func removeAll(keepingCapacity keepCapacity: Bool) {
         invalidateIndices()
         root = .init()
-        if context.isTracking {
+        if context.isMappingElementsToLeafStorages {
             context = .init(tracking: root)
         } else {
             context = .init()

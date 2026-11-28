@@ -50,6 +50,102 @@ extension Benchmark {
             }
         }
 
+        
+
+        add(
+            title: "LinkedList<Int> hash",
+            input: [Int].self
+        ) { input in
+            { timer in
+                struct Item {
+                    var id: UInt32
+                    public var prev: UInt32?
+                    public var next: UInt32?
+                    init(id: UInt32, prev: UInt32? = nil, next: UInt32? = nil) {
+                        self.id = id
+                        self.prev = prev
+                        self.next = next
+                    }
+                }
+
+                var linked: [Item] = []
+                linked.reserveCapacity(input.count)
+                
+                for id in input {
+                    var item = Item(id: .init(id))
+                    if !linked.isEmpty {
+                        item.prev = linked.last?.next
+                        linked[linked.count - 1].next = .init(id)
+                    }
+                    linked.append(item)
+                }
+                
+                var list: [UInt32 : Item] = [:]
+                list.reserveCapacity(input.count)
+                
+                for item in linked {
+                    list[item.id] = item
+                }
+                
+                timer.measure {
+                    var nextId: UInt32? = 0
+                    while let id = nextId {
+                        nextId = list[id]!.next
+                    }
+                }
+                
+                blackHole(linked)
+                blackHole(list)
+            }
+        }
+
+        add(
+            title: "LinkedList<Int> pointer",
+            input: [Int].self
+        ) { input in
+            { timer in
+                class Item {
+                    var id: Int
+                    public var prev: Item?
+                    public var next: Item?
+                    init(id: Int, prev: Item? = nil, next: Item? = nil) {
+                        self.id = id
+                        self.prev = prev
+                        self.next = next
+                    }
+                }
+                
+                let shuffledInput = input.shuffled()
+                var lookup: [Int: Item] = [:]
+                lookup.reserveCapacity(input.count)
+                
+                for id in shuffledInput {
+                    lookup[id] = Item(id: id)
+                }
+
+                var each: Item?
+                for id in input {
+                    let next = lookup[id]
+                    each?.next = next
+                    next?.prev = each
+                    each = next
+                }
+                
+                timer.measure {
+                    var each: Item? = lookup[0]
+                    while let e = each {
+                        each = e.next
+                    }
+                }
+                
+                blackHole(shuffledInput)
+                blackHole(lookup)
+            }
+        }
+
+        
+        
+        
         add(
             title: "List<Row> sequential iteration",
             input: [Int].self
@@ -57,16 +153,33 @@ extension Benchmark {
             { timer in
                 let list = List(input.map { Row(id: "\($0)", level: 0, content: "\($0)") })
                 timer.measure {
-                    OSLog.pointsOfInterest.begin(name: "List<Int> sequential iteration")
+                    OSLog.pointsOfInterest.begin(name: "List<Row> sequential iteration")
                     for e in list {
                         blackHole(e)
                     }
-                    OSLog.pointsOfInterest.end(name: "List<Int> sequential iteration")
+                    OSLog.pointsOfInterest.end(name: "List<Row> sequential iteration")
                 }
                 blackHole(list)
             }
         }
-        
+
+        add(
+            title: "List<Row> forEach iteration",
+            input: [Int].self
+        ) { input in
+            { timer in
+                let list = List(input.map { Row(id: "\($0)", level: 0, content: "\($0)") })
+                timer.measure {
+                    OSLog.pointsOfInterest.begin(name: "List<Row> forEach iteration")
+                    list.forEach { e in
+                        blackHole(e)
+                    }
+                    OSLog.pointsOfInterest.end(name: "List<Row> forEach iteration")
+                }
+                blackHole(list)
+            }
+        }
+
         add(
             title: "List<Int> subscript get, random offsets",
             input: ([Int], [Int]).self
@@ -76,7 +189,8 @@ extension Benchmark {
                 timer.measure {
                     OSLog.pointsOfInterest.begin(name: "List<Int> subscript get, random offsets")
                     for i in lookups {
-                        blackHole(list[list.index(at: i)])
+                        blackHole(list[i])
+                        //blackHole(list[list.index(at: i)])
                     }
                     OSLog.pointsOfInterest.end(name: "List<Int> subscript get, random offsets")
                 }
@@ -149,6 +263,42 @@ extension Benchmark {
                         list.replace(0..<0, with: CollectionOfOne(i))
                     }
                     OSLog.pointsOfInterest.end(name: "List<Int> prepend")
+                }
+                assert(list.count == input.count)
+                blackHole(list)
+            }
+        }
+
+        add(
+            title: "List<Int> copy on write prepend",
+            input: [Int].self
+        ) { input in
+            { timer in
+                let list = List(input)
+                timer.measure {
+                    OSLog.pointsOfInterest.begin(name: "List<Int> copy on write prepend")
+                    var copy = list
+                    copy.replace(0..<0, with: CollectionOfOne(0))
+                    blackHole(copy)
+                    OSLog.pointsOfInterest.end(name: "List<Int> copy on write prepend")
+                }
+                assert(list.count == input.count)
+                blackHole(list)
+            }
+        }
+
+        add(
+            title: "List<Row> copy on write prepend",
+            input: [Int].self
+        ) { input in
+            { timer in
+                let list = List(input.map { Row(id: "\($0)", level: 0, content: "\($0)") })
+                timer.measure {
+                    OSLog.pointsOfInterest.begin(name: "List<Row> copy on write prepend")
+                    var copy = list
+                    copy.replace(0..<0, with: CollectionOfOne(.init(id: "", level: 1, content: "")))
+                    blackHole(copy)
+                    OSLog.pointsOfInterest.end(name: "List<Row> copy on write prepend")
                 }
                 assert(list.count == input.count)
                 blackHole(list)

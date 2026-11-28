@@ -97,33 +97,33 @@ extension SummarizedTree.Node {
     
     @inlinable
     mutating func copy(ctx: inout Context) {
-        let id = objectIdentifier
-        let isTracking = ctx.isTracking(id: id)
+        let objectIdentifier = objectIdentifier
+        let isTracking = ctx.isTrackingStorage(objectIdentifier: objectIdentifier)
         
         self = Self(copying: self)
 
         if isTracking {
             // Updated context with new instance
             
-            let isRoot = ctx.rootIdentifier == id
-            let parent = ctx[trackedParentOf: id]
+            let isRoot = ctx.rootStorageObjectIdentifier == objectIdentifier
+            let parent = ctx[trackedParentStorageOf: objectIdentifier]
             
             if isRoot {
-                ctx.rootIdentifier = objectIdentifier
+                ctx.rootStorageObjectIdentifier = objectIdentifier
             }
                     
-            ctx[trackedParentOf: id] = nil
-            ctx[trackedParentOf: objectIdentifier] = parent
+            ctx[trackedParentStorageOf: objectIdentifier] = nil
+            ctx[trackedParentStorageOf: objectIdentifier] = parent
             
             if isInner {
                 let unmanged: Unmanaged = .passUnretained(inner)
                 for each in children {
-                    ctx[trackedParentOf: each.objectIdentifier] = .init(inner: unmanged)
+                    ctx[trackedParentStorageOf: each.objectIdentifier] = .init(inner: unmanged)
                 }
             } else {
                 let unmanged: Unmanaged = .passUnretained(leaf)
                 for each in elements {
-                    ctx[trackedLeafOf: each] = .init(inner: unmanged)
+                    ctx[trackedLeafStorageOf: each] = .init(inner: unmanged)
                 }
             }
         }

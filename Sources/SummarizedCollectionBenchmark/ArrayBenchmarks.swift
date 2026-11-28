@@ -25,6 +25,25 @@ extension Benchmark {
             }
         }
 
+        add(
+            title: "Array<Row> sequential iteration",
+            input: [Int].self
+        ) { input in
+            { timer in
+                let array = Array(input.map { Row(id: "\($0)", level: 0, content: "\($0)") })
+                timer.measure {
+                    OSLog.pointsOfInterest.begin(name: "Array<Row> sequential iteration")
+                    for i in array {
+                        blackHole(i)
+                    }
+                    OSLog.pointsOfInterest.end(name: "Array<Row> sequential iteration")
+                }
+                blackHole(array)
+            }
+        }
+
+        
+        
         addSimple(
             title: "Array<Int> subscript get, random offsets",
             input: ([Int], [Int]).self
@@ -86,6 +105,33 @@ extension Benchmark {
             blackHole(array)
         }
         
+        addSimple(
+            title: "Array<Int> copy on write prepend",
+            input: [Int].self
+        ) { input in
+            let array = input
+            var copy = array
+            copy.insert(0, at: 0)
+            blackHole(copy)
+            blackHole(array)
+        }
+
+        add(
+            title: "Array<Row> copy on write prepend",
+            input: [Int].self
+        ) { input in
+            { timer in
+                let array = Array(input.map { Row(id: "\($0)", level: 0, content: "\($0)") })
+                timer.measure {
+                    var copy = array
+                    copy.insert(.init(id: "", level: 1, content: ""), at: 0)
+                    blackHole(copy)
+                    blackHole(array)
+                }
+                blackHole(array)
+            }
+        }
+
         add(
             title: "Array<Int> random insertions",
             input: Insertions.self

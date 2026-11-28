@@ -59,6 +59,7 @@ extension SummarizedTree: Sequence {
                     return nil
                 }
                 
+                // is this actually fast?
                 if let element = leafIterator?.next() {
                     index += 1
                     return element

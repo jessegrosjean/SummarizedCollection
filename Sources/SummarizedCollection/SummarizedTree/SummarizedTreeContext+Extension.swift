@@ -59,18 +59,18 @@ extension SummarizedTreeContext {
     // and need to walk tree backwards to get offset from item.ID.
     
     @inlinable
-    public var isTracking: Bool {
-        rootIdentifier != nil
+    public var isMappingElementsToLeafStorages: Bool {
+        rootStorageObjectIdentifier != nil
     }
 
     @inlinable
-    public var rootIdentifier: ObjectIdentifier? {
+    public var rootStorageObjectIdentifier: ObjectIdentifier? {
         get { nil }
         set {}
     }
     
     @inlinable
-    public func isTracking(id: ObjectIdentifier) -> Bool {
+    public func isTrackingStorage(objectIdentifier: ObjectIdentifier) -> Bool {
         false
     }
     
@@ -78,13 +78,25 @@ extension SummarizedTreeContext {
     public func reserveCapacity(_ n: Int) {}
     
     @inlinable
-    public subscript(trackedParentOf id: ObjectIdentifier) -> TrackedParent? {
+    public subscript(trackedParentStorageOf storageIdentifier: ObjectIdentifier) -> TrackedParent? {
         get { nil }
         set { assert(false) }
     }
     
     @inlinable
-    public subscript(trackedLeafOf element: Element) -> TrackedLeaf? {
+    public subscript(trackedPrevLeafStorageOf leafStorageIdentifier: ObjectIdentifier) -> TrackedLeaf? {
+        get { nil }
+        set { assert(false) }
+    }
+    
+    @inlinable
+    public subscript(trackedNextLeafStorageOf leafStorageIdentifier: ObjectIdentifier) -> TrackedLeaf? {
+        get { nil }
+        set { assert(false) }
+    }
+    
+    @inlinable
+    public subscript(trackedLeafStorageOf element: Element) -> TrackedLeaf? {
         get { nil }
         set { assert(false) }
     }

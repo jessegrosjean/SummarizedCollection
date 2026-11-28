@@ -153,6 +153,31 @@ extension SummarizedTree.Node {
         }
     }
     
+    @inlinable
+    func seek(index: Int) -> Element {
+        var node: UnmanagedNode = self.unmanagedNode
+        var index = index
+        
+        while true {
+            if node.isInner {
+                let slotCount = node.slotCount
+                for i in 0..<slotCount {
+                    let childCount = node.unmanagedChild(at: i).count
+                    //let childCount = child.summary.count
+                    
+                    if index < childCount {
+                        node = node.unmanagedChild(at: i)
+                        break
+                    } else {
+                        index -= childCount
+                    }
+                }
+            } else {
+                return node.elements[Context.Slot(index)]
+            }
+        }
+    }
+    
 }
 
 extension SummarizedTree.Node: Equatable {

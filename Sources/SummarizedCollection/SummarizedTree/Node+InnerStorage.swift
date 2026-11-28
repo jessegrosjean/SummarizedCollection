@@ -39,7 +39,7 @@ extension SummarizedTree.Node {
                 header.summary += each.summary
             }
             
-            if ctx.isTracking(id: ObjectIdentifier(storage.takeUnretainedValue())) {
+            if ctx.isTrackingStorage(objectIdentifier: ObjectIdentifier(storage.takeUnretainedValue())) {
                 addChildren(buffer[adding], to: storage, ctx: &ctx)
             }
         }
@@ -47,7 +47,7 @@ extension SummarizedTree.Node {
         @inlinable
         static func addChildren<C>(_ children: C, to inner: Unmanaged<Node.InnerStorage>, ctx: inout Context) where C: Collection, C.Element == Node {
             for each in children {
-                ctx[trackedParentOf: each.objectIdentifier] = .init(inner: inner)
+                ctx[trackedParentStorageOf: each.objectIdentifier] = .init(inner: inner)
                 
                 if each.isInner {
                     addChildren(each.children, to: .passUnretained(each.inner), ctx: &ctx)
@@ -72,7 +72,7 @@ extension SummarizedTree.Node {
                 header.summary -= each.summary
             }
             
-            if ctx.isTracking(id: ObjectIdentifier(storage.takeUnretainedValue())) {
+            if ctx.isTrackingStorage(objectIdentifier: ObjectIdentifier(storage.takeUnretainedValue())) {
                 removeChildren(buffer[removing], from: storage, ctx: &ctx)
             }
         }
@@ -80,7 +80,7 @@ extension SummarizedTree.Node {
         @inlinable
         static func removeChildren<C>(_ children: C, from _: Unmanaged<Node.InnerStorage>, ctx: inout Context) where C: Collection, C.Element == Node {
             for each in children {
-                ctx[trackedParentOf: each.objectIdentifier] = nil
+                ctx[trackedParentStorageOf: each.objectIdentifier] = nil
                 
                 if each.isInner {
                     removeChildren(each.children, from: .passUnretained(each.inner), ctx: &ctx)

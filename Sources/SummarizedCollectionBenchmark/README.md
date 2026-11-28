@@ -10,3 +10,6 @@ swift run -c release SummarizedCollectionBenchmark render results chart.png
 swift run -c release SummarizedCollectionBenchmark library run results.json --library ./Sources/SummarizedCollectionBenchmark/SummaryTree.json --cycles 1
 swift run -c release SummarizedCollectionBenchmark library render results.json --library ./Sources/SummarizedCollectionBenchmark/SummaryTree.json
 ```
+
+swift run -c release SummarizedCollectionBenchmark library run results.json --library ./Sources/SummarizedCollectionBenchmark/Temp.json --cycles 1
+swift run -c release SummarizedCollectionBenchmark library render results.json --library ./Sources/SummarizedCollectionBenchmark/Temp.json

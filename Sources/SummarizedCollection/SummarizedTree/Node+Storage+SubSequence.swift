@@ -47,6 +47,18 @@ extension SummarizedTree.Node.Storage.SubSequence: Equatable {
 }
 
 
+extension SummarizedTree.Node.Storage.SubSequence: Sequence {
+    
+    @inlinable
+    @inline(__always)
+    public func forEach(_ body: (Element) throws -> Void) rethrows {
+        for i in startIndex..<endIndex {
+            try body(self[i])
+        }
+    }
+    
+}
+
 extension SummarizedTree.Node.Storage.SubSequence: Collection {
     
     @usableFromInline
@@ -102,8 +114,6 @@ extension SummarizedTree.Node.Storage.SubSequence: BidirectionalCollection {
 }
 
 extension SummarizedTree.Node.Storage.SubSequence: RandomAccessCollection {}
-
-extension SummarizedTree.Node.Storage.SubSequence: Sequence {}
 
 #if DEBUG
 

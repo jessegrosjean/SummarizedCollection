@@ -29,8 +29,8 @@ extension SummarizedTree.Node {
     
     @inlinable
     func ensureValid(parent: Node?, ctx: Context) {
-        if ctx.isTracking {
-            let trackedParent = ctx[trackedParentOf: objectIdentifier]
+        if ctx.isMappingElementsToLeafStorages {
+            let trackedParent = ctx[trackedParentStorageOf: objectIdentifier]
             assert(trackedParent?.inner.takeUnretainedValue() === parent?.inner)
         }
         
@@ -43,10 +43,10 @@ extension SummarizedTree.Node {
                 assert(!slotsUnderflowing)
             }
             
-            if ctx.isTracking {
+            if ctx.isMappingElementsToLeafStorages {
                 for each in leaf.subSequence {
-                    let trackedParent = ctx[trackedLeafOf: each]
-                    assert(trackedParent?.inner.takeUnretainedValue() === leaf)
+                    let trackedLeaf = ctx[trackedLeafStorageOf: each]
+                    assert(trackedLeaf?.inner.takeUnretainedValue() === leaf)
                 }
             }
         } else {

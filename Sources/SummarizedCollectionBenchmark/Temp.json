@@ -5,11 +5,10 @@
     "contents": [
         {
             "kind": "chart",
-            "title": "for each",
+            "title": "subscript access",
             "tasks": [
-                "Array<Row> sequential iteration",
-                "List<Row> sequential iteration",
-                "List<Row> forEach iteration"
+                "LinkedList<Int> hash",
+                "LinkedList<Int> pointer",
             ]
         },
     ]

@@ -14,8 +14,8 @@ struct Row: Identifiable, Equatable {
         line.utf16.count
     }
     
-    init(line: String, height: Int) {
-        self.id = .random(in: 0..<Int.max)
+    init(id: Int? = nil, line: String, height: Int) {
+        self.id = id ?? .random(in: 0..<Int.max)
         self.line = line
         self.height = height
     }

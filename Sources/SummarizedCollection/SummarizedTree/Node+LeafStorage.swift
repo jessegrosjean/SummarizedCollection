@@ -36,7 +36,7 @@ extension SummarizedTree.Node {
             header.height = 0
             header.summary += Summary.summarize(elements: buffer[adding])
             
-            if ctx.isTracking(id: ObjectIdentifier(storage.takeUnretainedValue())) {
+            if ctx.isTrackingStorage(objectIdentifier: ObjectIdentifier(storage.takeUnretainedValue())) {
                 addElements(buffer[adding], to: storage, ctx: &ctx)
             }
         }
@@ -44,7 +44,7 @@ extension SummarizedTree.Node {
         @inlinable
         static func addElements<C>(_ elements: C, to leaf: Unmanaged<Node.LeafStorage>, ctx: inout Context) where C: Collection, C.Element == Element {
             for each in elements {
-                ctx[trackedLeafOf: each] = .init(inner: leaf)
+                ctx[trackedLeafStorageOf: each] = .init(inner: leaf)
             }
         }
         
@@ -60,7 +60,7 @@ extension SummarizedTree.Node {
             header.height = 0
             header.summary -= Summary.summarize(elements: buffer[removing])
             
-            if ctx.isTracking(id: ObjectIdentifier(storage.takeUnretainedValue())) {
+            if ctx.isTrackingStorage(objectIdentifier: ObjectIdentifier(storage.takeUnretainedValue())) {
                 removeElements(buffer[removing], from: storage, ctx: &ctx)
             }
         }
@@ -68,7 +68,7 @@ extension SummarizedTree.Node {
         @inlinable
         static func removeElements<C>(_ elements: C, from _: Unmanaged<Node.LeafStorage>, ctx: inout Context) where C: Collection, C.Element == Element {
             for each in elements {
-                ctx[trackedLeafOf: each] = nil
+                ctx[trackedLeafStorageOf: each] = nil
             }
         }
 

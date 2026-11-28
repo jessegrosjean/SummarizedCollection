@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8"/>
+    <title>Benchmark results</title>
+    <style type="text/css">
+      body {
+          font-family: -apple-system,Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe UI Emoji;
+      }
+      
+      summary { outline-style: none; }
+      
+      details.section { margin-bottom: 6pt; }
+      
+      details.section > summary {
+          font-weight: bold;
+          margin-top: 6pt;
+          margin-bottom: 6pt;
+      }
+      details.section > .details {
+          margin-top: 6pt;
+          margin-bottom: 12pt;
+          margin-left: 2em;
+      }
+      
+      details.item > summary {
+          margin-top: 2pt;
+          margin-bottom: 2pt;
+      }
+      details.item > .details {
+          margin-top: 6pt;
+          margin-bottom: 12pt;
+          margin-left: 1em;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Benchmark results</h1>
+    <p>Click to expand individual items below.</p>
+    <details class="section" open="">
+      <summary>SummaryTree Benchmarks</summary>
+      <div class="details">
+        <details class="item">
+          <summary>01 subscript access</summary>
+          <div class="details">
+            <svg width="1280.0px" height="480.0px" viewBox="0.0 0.0 1280.0 480.0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1">
+              <path d="M 0 0 L 0 480 L 1280 480 L 1280 0 z" fill="#FFFFFF" fill-opacity="1.0" stroke="none"/>
+              <text x="50" y="468.7" font-family="Helvetica" font-size="10" font-weight="normal" font-style="normal" fill="#000000" fill-opacity="1">Average per-element processing time over input size (bands: min, mean, mean + 2stddev)</text>
+              <a xlink:href="https://github.com/apple/swift-collections-benchmark"><text x="1107" y="468.7" font-family="Helvetica" font-size="10" font-weight="normal" font-style="normal" fill="#000000" fill-opacity="1">swift-collections-benchmark</text></a>
+              <path d="M 50 9 L 50 441" fill="none" stroke-width="0.75" stroke="#000000" stroke-opacity="0.49804" stroke-linecap="butt" stroke-linejoin="round"/>
+              <text x="47" y="453.7" font-family="Helvetica" font-size="10" font-weight="normal" font-style="normal" fill="#000000" fill-opacity="1">1</text>
+              <path d="M 109 9 L 109 441" fill="none" stroke-width="0.75" stroke="#000000" stroke-opacity="0.49804" stroke-linecap="butt" stroke-linejoin="round"/>
+              <text x="106" y="453.7" font-family="Helvetica" font-size="10" font-weight="normal" font-style="normal" fill="#000000" fill-opacity="1">2</text>
+              <path d="M 168 9 L 168 441" fill="none" stroke-width="0.75" stroke="#000000" stroke-opacity="0.49804" stroke-linecap="butt" stroke-linejoin="round"/>
+              <text x="165" y="453.7" font-family="Helvetica" font-size="10" font-weight="normal" font-style="normal" fill="#000000" fill-opacity="1">4</text>
+              <path d="M 227 9 L 227 441" fill="none" stroke-width="0.75" stroke="#000000" stroke-opacity="0.49804" stroke-linecap="butt" stroke-linejoin="round"/>
+              <text x="224" y="453.7" font-family="Helvetica" font-size="10" font-weight="normal" font-style="normal" fill="#000000" fill-opacity="1">8</text>
+              <path d="M 286 9 L 286 441" fill="none" stroke-width="0.75" stroke="#000000" stroke-opacity="0.49804" stroke-linecap="butt" stroke-linejoin="round"/>
+              <text x="280" y="453.7" font-family="Helvetica" font-size="10" font-weight="normal" font-style="normal" fill="#000000" fill-opacity="1">16</text>
+              <path d="M 345 9 L 345 441" fill="none" stroke-width="0.75" stroke="#000000" stroke-opacity="0.49804" stroke-linecap="butt" stroke-linejoin="round"/>
+              <text x="339" y="453.7" font-family="Helvetica" font-size="10" font-weight="normal" font-style="normal" fill="#000000" fill-opacity="1">32</text>
+              <path d="M 404 9 L 404 441" fill="none" stroke-width="0.75" stroke="#000000" stroke-opacity="0.49804" stroke-linecap="butt" stroke-linejoin="round"/>
+              <text x="398" y="453.7" font-family="Helvetica" font-size="10" font-weight="normal" font-style="normal" fill="#000000" fill-opacity="1">64</text>
+              <path d="M 463 9 L 463 441" fill="none" stroke-width="0.75" stroke="#000000" stroke-opacity="0.49804" stroke-linecap="butt" stroke-linejoin="round"/>
+              <text x="454.5" y="453.7" font-family="Helvetica" font-size="10" font-weight="normal" font-style="normal" fill="#000000" fill-opacity="1">128</text>
+              <path d="M 522 9 L 522 441" fill="none" stroke-width="0.75" stroke="#000000" stroke-opacity="0.49804" stroke-linecap="butt" stroke-linejoin="round"/>
+              <text x="513.5" y="453.7" font-family="Helvetica" font-size="10" font-weight="normal" font-style="normal" fill="#000000" fill-opacity="1">256</text>
+              <path d="M 581 9 L 581 441" fill="none" stroke-width="0.75" stroke="#000000" stroke-opacity="0.49804" stroke-linecap="butt" stroke-linejoin="round"/>
+              <text x="572.5" y="453.7" font-family="Helvetica" font-size="10" font-weight="normal" font-style="normal" fill="#000000" fill-opacity="1">512</text>
+              <path d="M 640 9 L 640 441" fill="none" stroke-width="0.75" stroke="#000000" stroke-opacity="0.49804" stroke-linecap="butt" stroke-linejoin="round"/>
+              <text x="634.5" y="453.7" font-family="Helvetica" font-size="10" font-weight="normal" font-style="normal" fill="#000000" fill-opacity="1">1k</text>
+              <path d="M 699 9 L 699 441" fill="none" stroke-width="0.75" stroke="#000000" stroke-opacity="0.49804" stroke-linecap="butt" stroke-linejoin="round"/>
+              <text x="693.5" y="453.7" font-family="Helvetica" font-size="10" font-weight="normal" font-style="normal" fill="#000000" fill-opacity="1">2k</text>
+              <path d="M 758 9 L 758 441" fill="none" stroke-width="0.75" stroke="#000000" stroke-opacity="0.49804" stroke-linecap="butt" stroke-linejoin="round"/>
+              <text x="752.5" y="453.7" font-family="Helvetica" font-size="10" font-weight="normal" font-style="normal" fill="#000000" fill-opacity="1">4k</text>
+              <path d="M 817 9 L 817 441" fill="none" stroke-width="0.75" stroke="#000000" stroke-opacity="0.49804" stroke-linecap="butt" stroke-linejoin="round"/>
+              <text x="811.5" y="453.7" font-family="Helvetica" font-size="10" font-weight="normal" font-style="normal" fill="#000000" fill-opacity="1">8k</text>
+              <path d="M 876 9 L 876 441" fill="none" stroke-width="0.75" stroke="#000000" stroke-opacity="0.49804" stroke-linecap="butt" stroke-linejoin="round"/>
+              <text x="867.5" y="453.7" font-family="Helvetica" font-size="10" font-weight="normal" font-style="normal" fill="#000000" fill-opacity="1">16k</text>
+              <path d="M 935 9 L 935 441" fill="none" stroke-width="0.75" stroke="#000000" stroke-opacity="0.49804" stroke-linecap="butt" stroke-linejoin="round"/>
+              <text x="926.5" y="453.7" font-family="Helvetica" font-size="10" font-weight="normal" font-style="normal" fill="#000000" fill-opacity="1">32k</text>
+              <path d="M 994 9 L 994 441" fill="none" stroke-width="0.75" stroke="#000000" stroke-opacity="0.49804" stroke-linecap="butt" stroke-linejoin="round"/>
+              <text x="985.5" y="453.7" font-family="Helvetica" font-size="10" font-weight="normal" font-style="normal" fill="#000000" fill-opacity="1">64k</text>
+              <path d="M 1053 9 L 1053 441" fill="none" stroke-width="0.75" stroke="#000000" stroke-opacity="0.49804" stroke-linecap="butt" stroke-linejoin="round"/>
+              <text x="1042" y="453.7" font-family="Helvetica" font-size="10" font-weight="normal" font-style="normal" fill="#000000" fill-opacity="1">128k</text>
+              <path d="M 1112 9 L 1112 441" fill="none" stroke-width="0.75" stroke="#000000" stroke-opacity="0.49804" stroke-linecap="butt" stroke-linejoin="round"/>
+              <text x="1101" y="453.7" font-family="Helvetica" font-size="10" font-weight="normal" font-style="normal" fill="#000000" fill-opacity="1">256k</text>
+              <path d="M 1171 9 L 1171 441" fill="none" stroke-width="0.75" stroke="#000000" stroke-opacity="0.49804" stroke-linecap="butt" stroke-linejoin="round"/>
+              <text x="1160" y="453.7" font-family="Helvetica" font-size="10" font-weight="normal" font-style="normal" fill="#000000" fill-opacity="1">512k</text>
+              <path d="M 1230 9 L 1230 441" fill="none" stroke-width="0.75" stroke="#000000" stroke-opacity="0.49804" stroke-linecap="butt" stroke-linejoin="round"/>
+              <text x="1223" y="453.7" font-family="Helvetica" font-size="10" font-weight="normal" font-style="normal" fill="#000000" fill-opacity="1">1M</text>
+              <path d="M 50 441 L 1230 441" fill="none" stroke-width="0.75" stroke="#000000" stroke-opacity="0.49804" stroke-linecap="butt" stroke-linejoin="round"/>
+              <text x="21" y="442.7" font-family="Helvetica" font-size="10" font-weight="normal" font-style="normal" fill="#000000" fill-opacity="1">10 ps</text>
+              <text x="1236" y="442.7" font-family="Helvetica" font-size="10" font-weight="normal" font-style="normal" fill="#000000" fill-opacity="1">10 ps</text>
+              <path d="M 50 354.6 L 1230 354.6" fill="none" stroke-width="0.75" stroke="#000000" stroke-opacity="0.49804" stroke-linecap="butt" stroke-linejoin="round"/>
+              <text x="16" y="356.3" font-family="Helvetica" font-size="10" font-weight="normal" font-style="normal" fill="#000000" fill-opacity="1">100 ps</text>
+              <text x="1236" y="356.3" font-family="Helvetica" font-size="10" font-weight="normal" font-style="normal" fill="#000000" fill-opacity="1">100 ps</text>
+              <path d="M 50 268.2 L 1230 268.2" fill="none" stroke-width="0.75" stroke="#000000" stroke-opacity="0.49804" stroke-linecap="butt" stroke-linejoin="round"/>
+              <text x="27" y="269.9" font-family="Helvetica" font-size="10" font-weight="normal" font-style="normal" fill="#000000" fill-opacity="1">1 ns</text>
+              <text x="1236" y="269.9" font-family="Helvetica" font-size="10" font-weight="normal" font-style="normal" fill="#000000" fill-opacity="1">1 ns</text>
+              <path d="M 50 181.8 L 1230 181.8" fill="none" stroke-width="0.75" stroke="#000000" stroke-opacity="0.49804" stroke-linecap="butt" stroke-linejoin="round"/>
+              <text x="21" y="183.5" font-family="Helvetica" font-size="10" font-weight="normal" font-style="normal" fill="#000000" fill-opacity="1">10 ns</text>
+              <text x="1236" y="183.5" font-family="Helvetica" font-size="10" font-weight="normal" font-style="normal" fill="#000000" fill-opacity="1">10 ns</text>
+              <path d="M 50 95.4 L 1230 95.4" fill="none" stroke-width="0.75" stroke="#000000" stroke-opacity="0.49804" stroke-linecap="butt" stroke-linejoin="round"/>
+              <text x="16" y="97.1" font-family="Helvetica" font-size="10" font-weight="normal" font-style="normal" fill="#000000" fill-opacity="1">100 ns</text>
+              <text x="1236" y="97.1" font-family="Helvetica" font-size="10" font-weight="normal" font-style="normal" fill="#000000" fill-opacity="1">100 ns</text>
+              <path d="M 50 9 L 1230 9" fill="none" stroke-width="0.75" stroke="#000000" stroke-opacity="0.49804" stroke-linecap="butt" stroke-linejoin="round"/>
+              <text x="26" y="10.7" font-family="Helvetica" font-size="10" font-weight="normal" font-style="normal" fill="#000000" fill-opacity="1">1 µs</text>
+              <text x="1236" y="10.7" font-family="Helvetica" font-size="10" font-weight="normal" font-style="normal" fill="#000000" fill-opacity="1">1 µs</text>
+              <path d="M 50 414.99 L 1230 414.99" fill="none" stroke-width="0.5" stroke="#000000" stroke-opacity="0.25882" stroke-linecap="butt" stroke-linejoin="round" stroke-dasharray="6 3" stroke-dashoffset="0"/>
+              <path d="M 50 388.98 L 1230 388.98" fill="none" stroke-width="0.5" stroke="#000000" stroke-opacity="0.25882" stroke-linecap="butt" stroke-linejoin="round" stroke-dasharray="6 3" stroke-dashoffset="0"/>
+              <path d="M 50 362.97 L 1230 362.97" fill="none" stroke-width="0.5" stroke="#000000" stroke-opacity="0.25882" stroke-linecap="butt" stroke-linejoin="round" stroke-dasharray="6 3" stroke-dashoffset="0"/>
+              <path d="M 50 336.96 L 1230 336.96" fill="none" stroke-width="0.5" stroke="#000000" stroke-opacity="0.25882" stroke-linecap="butt" stroke-linejoin="round" stroke-dasharray="6 3" stroke-dashoffset="0"/>
+              <path d="M 50 310.96 L 1230 310.96" fill="none" stroke-width="0.5" stroke="#000000" stroke-opacity="0.25882" stroke-linecap="butt" stroke-linejoin="round" stroke-dasharray="6 3" stroke-dashoffset="0"/>
+              <path d="M 50 284.95 L 1230 284.95" fill="none" stroke-width="0.5" stroke="#000000" stroke-opacity="0.25882" stroke-linecap="butt" stroke-linejoin="round" stroke-dasharray="6 3" stroke-dashoffset="0"/>
+              <path d="M 50 258.94 L 1230 258.94" fill="none" stroke-width="0.5" stroke="#000000" stroke-opacity="0.25882" stroke-linecap="butt" stroke-linejoin="round" stroke-dasharray="6 3" stroke-dashoffset="0"/>
+              <path d="M 50 232.93 L 1230 232.93" fill="none" stroke-width="0.5" stroke="#000000" stroke-opacity="0.25882" stroke-linecap="butt" stroke-linejoin="round" stroke-dasharray="6 3" stroke-dashoffset="0"/>
+              <path d="M 50 206.92 L 1230 206.92" fill="none" stroke-width="0.5" stroke="#000000" stroke-opacity="0.25882" stroke-linecap="butt" stroke-linejoin="round" stroke-dasharray="6 3" stroke-dashoffset="0"/>
+              <path d="M 50 180.91 L 1230 180.91" fill="none" stroke-width="0.5" stroke="#000000" stroke-opacity="0.25882" stroke-linecap="butt" stroke-linejoin="round" stroke-dasharray="6 3" stroke-dashoffset="0"/>
+              <path d="M 50 154.9 L 1230 154.9" fill="none" stroke-width="0.5" stroke="#000000" stroke-opacity="0.25882" stroke-linecap="butt" stroke-linejoin="round" stroke-dasharray="6 3" stroke-dashoffset="0"/>
+              <path d="M 50 128.89 L 1230 128.89" fill="none" stroke-width="0.5" stroke="#000000" stroke-opacity="0.25882" stroke-linecap="butt" stroke-linejoin="round" stroke-dasharray="6 3" stroke-dashoffset="0"/>
+              <path d="M 50 102.88 L 1230 102.88" fill="none" stroke-width="0.5" stroke="#000000" stroke-opacity="0.25882" stroke-linecap="butt" stroke-linejoin="round" stroke-dasharray="6 3" stroke-dashoffset="0"/>
+              <path d="M 50 76.874 L 1230 76.874" fill="none" stroke-width="0.5" stroke="#000000" stroke-opacity="0.25882" stroke-linecap="butt" stroke-linejoin="round" stroke-dasharray="6 3" stroke-dashoffset="0"/>
+              <path d="M 50 50.865 L 1230 50.865" fill="none" stroke-width="0.5" stroke="#000000" stroke-opacity="0.25882" stroke-linecap="butt" stroke-linejoin="round" stroke-dasharray="6 3" stroke-dashoffset="0"/>
+              <path d="M 50 24.856 L 1230 24.856" fill="none" stroke-width="0.5" stroke="#000000" stroke-opacity="0.25882" stroke-linecap="butt" stroke-linejoin="round" stroke-dasharray="6 3" stroke-dashoffset="0"/>
+              <path d="M 74 33 L 74 88 L 298 88 L 298 33 z" fill="#FFFFFF" fill-opacity="1.0" stroke="none"/>
+              <clipPath id="clip-0">
+                <path d="M 50 9 L 50 441 L 1230 441 L 1230 9 z"/>
+              </clipPath>
+              <g clip-path="url(#clip-0)">
+                <path d="M 50 127.45L 109 153.68L 143.51 168.63L 168 179.53L 186.99 188.18L 202.51 178.44L 215.63 178.58L 227 183.62L 245.99 185.52L 261.51 186.26L 274.63 183.09L 286 187.98L 304.99 191.86L 320.51 192.46L 333.63 195.61L 345 196.49L 363.99 196.63L 379.51 195.04L 392.63 198.11L 404 199.67L 422.99 199.05L 438.51 196.19L 451.63 201.02L 463 196.19L 481.99 202.71L 497.51 199.43L 510.63 199.9L 522 198.41L 540.99 199.41L 556.51 202.65L 569.63 201.13L 581 202.78L 599.99 199.73L 615.51 202.93L 628.63 202.28L 640 206.89L 658.99 203.24L 674.51 204.18L 687.63 202.86L 699 201.64L 717.99 205.67L 733.51 206.38L 746.63 208.16L 758 210.52L 776.99 204.25L 792.51 201.73L 805.63 207.96L 817 207.02L 835.99 207.96L 851.51 207.76L 864.63 214.82L 876 205.05L 894.99 211.54L 910.51 201.98L 923.63 213.18L 935 212.11L 953.99 208.95L 969.51 206.11L 982.63 214.67L 994 206.79L 1013 205.25L 1028.5 204.28L 1041.6 200.94L 1053 202.44L 1072 186.63L 1087.5 172.92L 1100.6 165.73L 1112 186.85L 1131 155.26L 1146.5 172.01L 1159.6 162.81L 1171 147.25L 1190 164.78L 1205.5 126.46L 1218.6 166.78L 1230 128.7L 1230 215.87L 1218.6 215.89L 1205.5 216.38L 1190 216.92L 1171 218.23L 1159.6 267.21L 1146.5 239.86L 1131 316.95L 1112 219.33L 1100.6 219.37L 1087.5 219.45L 1072 285.86L 1053 350.38L 1041.6 220.27L 1028.5 237.75L 1013 251.98L 994 322.81L 982.63 232.87L 969.51 236.25L 953.99 220.38L 935 230.05L 923.63 220.4L 910.51 429.6L 894.99 237.53L 876 368.71L 864.63 233.56L 851.51 274.55L 835.99 263.04L 817 256.58L 805.63 276.2L 792.51 403.7L 776.99 308.48L 758 233.48L 746.63 248.87L 733.51 237.07L 717.99 248.81L 699 373.13L 687.63 264.86L 674.51 273.52L 658.99 295.1L 640 239.37L 628.63 323L 615.51 271.2L 599.99 318.84L 581 258.33L 569.63 261.12L 556.51 245.24L 540.99 303.47L 522 275.99L 510.63 270.98L 497.51 284.3L 481.99 228.74L 463 284.01L 451.63 253.44L 438.51 300.12L 422.99 251.45L 404 223.97L 392.63 253.44L 379.51 274.11L 363.99 214.8L 345 258L 333.63 252.99L 320.51 221.64L 304.99 240.36L 286 232.89L 274.63 226.98L 261.51 222.1L 245.99 215.26L 227 206.88L 215.63 201.87L 202.51 196.09L 186.99 189.25L 168 180.87L 143.51 170.08L 109 154.86L 50 128.86" fill="#007AFF" fill-opacity="0.30196078431372547" stroke="none"/>
+                <path d="M 50 127.51L 109 153.68L 143.51 152.39L 168 153.88L 186.99 165.97L 202.51 159.51L 215.63 158.14L 227 159.02L 245.99 160.67L 261.51 155.79L 274.63 154.69L 286 155.28L 304.99 170.34L 320.51 160.43L 333.63 159.75L 345 161.8L 363.99 152.8L 379.51 150.14L 392.63 152.32L 404 155.29L 422.99 153.43L 438.51 150.24L 451.63 156.05L 463 153.05L 481.99 155.78L 497.51 168.47L 510.63 157.23L 522 163.65L 540.99 153.88L 556.51 159.02L 569.63 154.35L 581 151.16L 599.99 160.73L 615.51 153.74L 628.63 157.82L 640 157.49L 658.99 161.18L 674.51 156.26L 687.63 151.94L 699 152.97L 717.99 147.89L 733.51 144.97L 746.63 150.96L 758 150.34L 776.99 159.24L 792.51 144.39L 805.63 166.22L 817 149.31L 835.99 156.11L 851.51 154.06L 864.63 156.25L 876 149.08L 894.99 144.79L 910.51 138.88L 923.63 143.52L 935 148.03L 953.99 141.83L 969.51 139.88L 982.63 143.78L 994 145.77L 1013 151.65L 1028.5 143.53L 1041.6 137.35L 1053 133.43L 1072 135.91L 1087.5 135.43L 1100.6 131.81L 1112 125L 1131 115.55L 1146.5 111.92L 1159.6 104.2L 1171 103.68L 1190 100.91L 1205.5 101.83L 1218.6 87.88L 1230 90.587L 1230 187.46L 1218.6 308.84L 1205.5 281.07L 1190 191.45L 1171 228.03L 1159.6 240.84L 1146.5 268.09L 1131 271.38L 1112 199.3L 1100.6 188.28L 1087.5 226.05L 1072 246.72L 1053 299.53L 1041.6 232.42L 1028.5 235.58L 1013 250.12L 994 347.31L 982.63 258.53L 969.51 250.97L 953.99 264.67L 935 228.14L 923.63 255.9L 910.51 356.55L 894.99 353.95L 876 311.51L 864.63 270.45L 851.51 256.67L 835.99 233.66L 817 216.39L 805.63 245.5L 792.51 327.95L 776.99 279.47L 758 248.32L 746.63 246.59L 733.51 292.1L 717.99 344.62L 699 321.11L 687.63 247.33L 674.51 291.16L 658.99 266.68L 640 328.01L 628.63 267.37L 615.51 258.3L 599.99 370.41L 581 235.99L 569.63 217.98L 556.51 291.21L 540.99 243.08L 522 243.08L 510.63 258.38L 497.51 247.54L 481.99 208.23L 463 310.92L 451.63 305.91L 438.51 300.12L 422.99 293.28L 404 284.01L 392.63 253.44L 379.51 274.11L 363.99 267.27L 345 232.44L 333.63 253.89L 320.51 206.28L 304.99 241.26L 286 232.89L 274.63 227.88L 261.51 222.1L 245.99 215.26L 227 206.88L 215.63 201.87L 202.51 196.09L 186.99 189.25L 168 180.87L 143.51 170.08L 109 154.86L 50 128.86" fill="#FF3B30" fill-opacity="0.30196078431372547" stroke="none"/>
+                <path d="M 50 128.37L 109 154.56L 143.51 169.53L 168 180.45L 186.99 189L 202.51 193.38L 215.63 196.64L 227 201.92L 245.99 205.91L 261.51 205.62L 274.63 200.11L 286 205.15L 304.99 209.97L 320.51 208.91L 333.63 211.25L 345 213.87L 363.99 208.9L 379.51 215.75L 392.63 213.78L 404 212.39L 422.99 215.3L 438.51 219.09L 451.63 216.48L 463 215.85L 481.99 214.5L 497.51 219.08L 510.63 218.79L 522 221.15L 540.99 220.85L 556.51 218.71L 569.63 219.54L 581 220.62L 599.99 222.59L 615.51 220.79L 628.63 221.36L 640 219.14L 658.99 220.77L 674.51 219.27L 687.63 219.95L 699 221.42L 717.99 218.44L 733.51 218.44L 746.63 219.74L 758 220.2L 776.99 223.19L 792.51 221.92L 805.63 222.3L 817 221.44L 835.99 220.85L 851.51 221.36L 864.63 221.78L 876 226.65L 894.99 220.19L 910.51 220.54L 923.63 218.85L 935 219.7L 953.99 218.6L 969.51 218.7L 982.63 220.98L 994 222.58L 1013 220.49L 1028.5 218.51L 1041.6 216.07L 1053 223.62L 1072 214.27L 1087.5 204.79L 1100.6 201.41L 1112 210.24L 1131 200.36L 1146.5 207.41L 1159.6 203.61L 1171 191.02L 1190 201.33L 1205.5 176.42L 1218.6 201.02L 1230 177.94" fill="none" stroke-width="4" stroke="#007AFF" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M 50 128.43L 109 154.56L 143.51 167.26L 168 173.48L 186.99 184.12L 202.51 177.96L 215.63 179.38L 227 184.32L 245.99 181.9L 261.51 188.69L 274.63 181.39L 286 186.42L 304.99 200.33L 320.51 176.33L 333.63 195.52L 345 189.03L 363.99 184.52L 379.51 182.2L 392.63 180.63L 404 189.24L 422.99 182.99L 438.51 185.52L 451.63 186.16L 463 185.91L 481.99 177.85L 497.51 196.44L 510.63 185.64L 522 194.21L 540.99 177.18L 556.51 186.3L 569.63 180.4L 581 179.9L 599.99 189.17L 615.51 181.08L 628.63 184.85L 640 186.79L 658.99 194.03L 674.51 188.19L 687.63 183.4L 699 178.47L 717.99 176.21L 733.51 174.41L 746.63 177.32L 758 175.28L 776.99 186.47L 792.51 170.43L 805.63 194.38L 817 171.16L 835.99 186.74L 851.51 185.7L 864.63 180.94L 876 184.55L 894.99 175.04L 910.51 167.22L 923.63 172.11L 935 169.7L 953.99 163.89L 969.51 163L 982.63 166.5L 994 183.3L 1013 180.93L 1028.5 168.33L 1041.6 158.27L 1053 167.26L 1072 170.17L 1087.5 161.55L 1100.6 148.72L 1112 156.19L 1131 144.85L 1146.5 149.93L 1159.6 136.46L 1171 139.8L 1190 129.45L 1205.5 136.38L 1218.6 125.58L 1230 119.32" fill="none" stroke-width="4" stroke="#FF3B30" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M 50 128.37L 109 154.56L 143.51 169.53L 168 180.45L 186.99 189L 202.51 193.38L 215.63 196.64L 227 201.92L 245.99 205.91L 261.51 205.62L 274.63 200.11L 286 205.15L 304.99 209.97L 320.51 208.91L 333.63 211.25L 345 213.87L 363.99 208.9L 379.51 215.75L 392.63 213.78L 404 212.39L 422.99 215.3L 438.51 219.09L 451.63 216.48L 463 215.85L 481.99 214.5L 497.51 219.08L 510.63 218.79L 522 221.15L 540.99 220.85L 556.51 218.71L 569.63 219.54L 581 220.62L 599.99 222.59L 615.51 220.79L 628.63 221.36L 640 219.14L 658.99 220.77L 674.51 219.27L 687.63 219.95L 699 221.42L 717.99 218.44L 733.51 218.44L 746.63 219.74L 758 220.2L 776.99 223.19L 792.51 221.92L 805.63 222.3L 817 221.44L 835.99 220.85L 851.51 221.36L 864.63 221.78L 876 226.65L 894.99 220.19L 910.51 220.54L 923.63 218.85L 935 219.7L 953.99 218.6L 969.51 218.7L 982.63 220.98L 994 222.58L 1013 220.49L 1028.5 218.51L 1041.6 216.07L 1053 223.62L 1072 214.27L 1087.5 204.79L 1100.6 201.41L 1112 210.24L 1131 200.36L 1146.5 207.41L 1159.6 203.61L 1171 191.02L 1190 201.33L 1205.5 176.42L 1218.6 201.02L 1230 177.94" fill="none" stroke-width="0.5" stroke="#000000" stroke-opacity="0.30196" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M 50 128.43L 109 154.56L 143.51 167.26L 168 173.48L 186.99 184.12L 202.51 177.96L 215.63 179.38L 227 184.32L 245.99 181.9L 261.51 188.69L 274.63 181.39L 286 186.42L 304.99 200.33L 320.51 176.33L 333.63 195.52L 345 189.03L 363.99 184.52L 379.51 182.2L 392.63 180.63L 404 189.24L 422.99 182.99L 438.51 185.52L 451.63 186.16L 463 185.91L 481.99 177.85L 497.51 196.44L 510.63 185.64L 522 194.21L 540.99 177.18L 556.51 186.3L 569.63 180.4L 581 179.9L 599.99 189.17L 615.51 181.08L 628.63 184.85L 640 186.79L 658.99 194.03L 674.51 188.19L 687.63 183.4L 699 178.47L 717.99 176.21L 733.51 174.41L 746.63 177.32L 758 175.28L 776.99 186.47L 792.51 170.43L 805.63 194.38L 817 171.16L 835.99 186.74L 851.51 185.7L 864.63 180.94L 876 184.55L 894.99 175.04L 910.51 167.22L 923.63 172.11L 935 169.7L 953.99 163.89L 969.51 163L 982.63 166.5L 994 183.3L 1013 180.93L 1028.5 168.33L 1041.6 158.27L 1053 167.26L 1072 170.17L 1087.5 161.55L 1100.6 148.72L 1112 156.19L 1131 144.85L 1146.5 149.93L 1159.6 136.46L 1171 139.8L 1190 129.45L 1205.5 136.38L 1218.6 125.58L 1230 119.32" fill="none" stroke-width="0.5" stroke="#000000" stroke-opacity="0.30196" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+              <path d="M 74 33 L 74 88 L 298 88 L 298 33 z" fill="#FFFFFF" fill-opacity="0.7019607843137254" stroke-width="0.5" stroke="#000000" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M 88 52 L 108 52" fill="none" stroke-width="4" stroke="#FF3B30" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M 88 52 L 108 52" fill="none" stroke-width="0.5" stroke="#000000" stroke-opacity="0.30196" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="119" y="56.17" font-family="Menlo" font-size="12" font-weight="normal" font-style="normal" fill="#000000" fill-opacity="1">LinkedList&lt;Int&gt; hash</text>
+              <path d="M 88 69 L 108 69" fill="none" stroke-width="4" stroke="#007AFF" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M 88 69 L 108 69" fill="none" stroke-width="0.5" stroke="#000000" stroke-opacity="0.30196" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="119" y="73.17" font-family="Menlo" font-size="12" font-weight="normal" font-style="normal" fill="#000000" fill-opacity="1">LinkedList&lt;Int&gt; pointer</text>
+              <path d="M 50 9 L 50 441 L 1230 441 L 1230 9 z" fill="none" stroke-width="0.5" stroke="#000000" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </details>
+      </div>
+    </details>
+  </body>
+</html>
